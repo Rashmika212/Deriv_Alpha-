@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfitMax Trader - Dashboard Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active">📊 Dashboard</li>
+            <li>🏠 Bot Builder</li>
+            <li>📈 Charts</li>
+            <li>📖 Tutorials</li>
+            <li>⚡ ProfitMax Pulse (Premium)</li>
+            <li>🤖 Bots</li>
+            <li>🚀 Surge AI</li>
+            <li>📉 Manual Trader</li>
+            <li>🧬 Digit AI</li>
+            <li>🎚 OU AI</li>
+            <li>📊 Over/Under Pro</li>
+            <li>📡 Entry Scanner</li>
+        </ul>
+    </aside>
+
+    <div class="app-container">
+        
+        <header class="header">
+            <div class="menu-icon" onclick="toggleSidebar()">&#9776;</div>
+            <div class="balance-container">
+                <span class="flag">🇺🇸</span>
+                <span class="balance">0.00 USD</span>
+                <span class="dropdown-arrow">&#9662;</span>
+            </div>
+            <div class="ai-badge">AI</div>
+   
+   <button class="deriv-btn" id="connectBtn">Connect</button>
+   
+        </header>
+
+        <nav class="nav-tabs">
+            <div class="tab active">
+                <span class="tab-icon">🎛️</span> Dashboard
+            </div>
+            <div class="tab">
+                <span class="tab-icon">🤖</span> Bot Builder
+            </div>
+            <div class="tab">
+                <span class="tab-icon">📈</span> Charts
+            </div>
+        </nav>
+
+        <main class="content">
+            <p class="instruction-text">
+                Import a bot from your computer or Google Drive, build it from scratch, or start with a quick strategy.
+            </p>
+
+            <div class="grid-container">
+                <div class="grid-item">
+                    <div class="icon-box phone">📱</div>
+                    <p>Local</p>
+                </div>
+                <div class="grid-item">
+                    <div class="icon-box drive">▲</div>
+                    <p>Google Drive</p>
+                </div>
+                <div class="grid-item">
+                    <div class="icon-box builder">🧩</div>
+                    <p>Bot Builder</p>
+                </div>
+                <div class="grid-item">
+                    <div class="icon-box strategy">🧩</div>
+                    <p>Quick strategy</p>
+                </div>
+            </div>
+
+            <section class="bot-section">
+                <h3>Your bots:</h3>
+                <div class="table-header">
+                    <span>Bot name</span>
+                    <span>Last modified</span>
+                    <span>Status</span>
+                    <span></span>
+                </div>
+                
+                <div class="bot-row">
+                    <span class="bot-name">Martingale</span>
+                    <span class="time">15h ago</span>
+                    <span class="status unsaved">📄 Unsaved</span>
+                    <span class="menu-dots">⋮</span>
+                </div>
+                
+                <div class="bot-row">
+                    <span class="bot-name">Martingale</span>
+                    <span class="time">15h ago</span>
+                    <span class="status unsaved">📄 Unsaved</span>
+                    <span class="menu-dots">⋮</span>
+                </div>
+            </section>
+        </main>
+ 
+  <footer class="footer">
+    <button class="run-btn">▶ Run</button>
+    <div class="status-bar">Bot is not running</div>
+    <div class="up-arrow">&#9652;</div>
+</footer>
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h3>Connect to Deriv</h3>
+
+        <input
+            type="password"
+            id="apiToken"
+            placeholder="Enter Deriv API Token">
+
+        <button id="loginBtn">Login</button>
+
+        <p id="loginStatus"></p>
+    </div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="deriv-api.js"></script>
+
+</body>
+</html>

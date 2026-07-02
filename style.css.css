@@ -1,0 +1,333 @@
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #06080c;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100%;
+    background-color: #0d1117;
+    border-right: 1px solid #21262d;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #21262d;
+}
+
+.close-btn {
+    font-size: 28px;
+    cursor: pointer;
+    color: #8b949e;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 10px 0;
+}
+
+.sidebar-menu li {
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #c9d1d9;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-menu li:hover, .sidebar-menu li.active {
+    background-color: #161b22;
+    color: #ffffff;
+}
+
+/* Main App Layout */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Navbar */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #0d1117;
+    border-bottom: 1px solid #21262d;
+}
+
+.menu-icon {
+    font-size: 22px;
+    cursor: pointer;
+    color: #c9d1d9;
+}
+
+.balance-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #161b22;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #21262d;
+    cursor: pointer;
+}
+
+.ai-badge {
+    background: linear-gradient(135deg, #ffaa00, #ff5500);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 0 15px rgba(255, 85, 0, 0.4);
+    border: 2px solid #21262d;
+}
+
+.deriv-btn {
+    background-color: #1c5cd9;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    display: flex;
+    background-color: #0d1117;
+    border-bottom: 1px solid #21262d;
+    overflow-x: auto;
+}
+
+.tab {
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #8b949e;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.tab.active {
+    color: #ffffff;
+    border-bottom: 2px solid #1c5cd9;
+    background-color: #161b22;
+}
+
+/* Main Content Area */
+.content {
+    padding: 20px;
+    flex: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.instruction-text {
+    font-size: 13.5px;
+    color: #8b949e;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Action Items Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.grid-item {
+    background-color: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 12px;
+    padding: 16px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.grid-item:hover {
+    transform: translateY(-2px);
+    background-color: #161b22;
+}
+
+.icon-box {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.grid-item p {
+    font-size: 12px;
+    color: #c9d1d9;
+}
+
+/* Bots List Section */
+.bot-section h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.table-header, .bot-row {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr 0.3fr;
+    font-size: 13px;
+    padding: 12px 0;
+    align-items: center;
+    border-bottom: 1px solid #21262d;
+}
+
+.table-header {
+    color: #8b949e;
+    font-weight: 600;
+}
+
+.bot-row {
+    color: #c9d1d9;
+}
+
+.status.unsaved {
+    color: #8b949e;
+}
+
+.menu-dots {
+    cursor: pointer;
+    color: #8b949e;
+    text-align: right;
+    font-size: 16px;
+}
+
+/* Fixed Bottom Footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    background-color: #0d1117;
+    border-top: 1px solid #21262d;
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 900;
+}
+
+.run-btn {
+    background-color: #00bfa5;
+    color: #06080c;
+    border: none;
+    padding: 10px 24px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.status-bar {
+    font-size: 13px;
+    font-weight: 600;
+    color: #8b949e;
+}
+
+.up-arrow {
+    color: #8b949e;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Padding adjustment for content to not get hidden behind fixed footer */
+@media (max-width: 768px) {
+    .content {
+        padding-bottom: 80px;
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .7);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #0d1117;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 350px;
+    border: 1px solid #333;
+}
+
+.modal-content h3 {
+    margin-bottom: 15px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #161b22;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 6px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 10px;
+    background: #1c5cd9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#loginStatus {
+    margin-top: 10px;
+    font-size: 13px;
+    text-align: center;
+}
